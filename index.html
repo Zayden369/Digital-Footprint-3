@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Digital Footprint Command Center analyzes identity, device, behavioral, network, credential, and location exposure signals.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+    <title>Digital Footprint Command Center</title>
+    <link rel="stylesheet" href="src/styles/main.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to dashboard</a>
+    <header class="app-header">
+      <nav class="nav-bar" aria-label="Primary navigation">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">DF</span>
+          <div>
+            <p class="eyebrow">Enterprise exposure intelligence</p>
+            <h1>Digital Footprint Command Center</h1>
+          </div>
+        </div>
+        <div class="nav-actions" aria-label="Dashboard status">
+          <span class="status-pill status-online">Live analysis</span>
+          <span class="status-pill">WCAG AA ready</span>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main" class="app-shell">
+      <aside class="control-panel" aria-label="Analysis controls">
+        <form id="analysisForm" class="analysis-form" novalidate>
+          <div class="panel-heading">
+            <p class="eyebrow">Signal intake</p>
+            <h2>Profile inputs</h2>
+            <p>Adjust exposure signals to generate a security-grade digital footprint report.</p>
+          </div>
+
+          <label for="identityExposure">Public identity exposure</label>
+          <div class="range-row">
+            <input id="identityExposure" name="identityExposure" type="range" min="0" max="100" value="58" aria-describedby="identityExposureHelp">
+            <output id="identityExposureOutput" for="identityExposure">58%</output>
+          </div>
+          <p id="identityExposureHelp" class="field-help">Public profiles, people-search records, and exposed personal identifiers.</p>
+
+          <label for="devicePosture">Device posture confidence</label>
+          <div class="range-row">
+            <input id="devicePosture" name="devicePosture" type="range" min="0" max="100" value="72" aria-describedby="devicePostureHelp">
+            <output id="devicePostureOutput" for="devicePosture">72%</output>
+          </div>
+          <p id="devicePostureHelp" class="field-help">Patch status, device consistency, and fingerprint stability.</p>
+
+          <label for="behaviorConsistency">Behavior consistency</label>
+          <div class="range-row">
+            <input id="behaviorConsistency" name="behaviorConsistency" type="range" min="0" max="100" value="81" aria-describedby="behaviorConsistencyHelp">
+            <output id="behaviorConsistencyOutput" for="behaviorConsistency">81%</output>
+          </div>
+          <p id="behaviorConsistencyHelp" class="field-help">Sign-in cadence, travel rhythm, and normal activity windows.</p>
+
+          <label for="networkExposure">Network exposure</label>
+          <div class="range-row">
+            <input id="networkExposure" name="networkExposure" type="range" min="0" max="100" value="42" aria-describedby="networkExposureHelp">
+            <output id="networkExposureOutput" for="networkExposure">42%</output>
+          </div>
+          <p id="networkExposureHelp" class="field-help">VPN usage, risky Wi-Fi history, and externally visible network signals.</p>
+
+          <label for="credentialExposure">Credential exposure</label>
+          <div class="range-row">
+            <input id="credentialExposure" name="credentialExposure" type="range" min="0" max="100" value="36" aria-describedby="credentialExposureHelp">
+            <output id="credentialExposureOutput" for="credentialExposure">36%</output>
+          </div>
+          <p id="credentialExposureHelp" class="field-help">Password reuse, breach history, and MFA coverage.</p>
+
+          <label for="locationVariance">Location variance</label>
+          <div class="range-row">
+            <input id="locationVariance" name="locationVariance" type="range" min="0" max="100" value="28" aria-describedby="locationVarianceHelp">
+            <output id="locationVarianceOutput" for="locationVariance">28%</output>
+          </div>
+          <p id="locationVarianceHelp" class="field-help">Unexpected geographies, impossible travel, and location metadata exposure.</p>
+
+          <label for="profileNotes">Analyst notes</label>
+          <textarea id="profileNotes" name="profileNotes" rows="4" maxlength="240" placeholder="Optional: recent breach alerts, unusual sign-ins, risky devices" aria-describedby="profileNotesHelp"></textarea>
+          <p id="profileNotesHelp" class="field-help">Notes are sanitized locally and never sent to a server.</p>
+
+          <button id="runAnalysis" class="primary-button" type="submit" aria-describedby="analysisStatus">Run security analysis</button>
+          <p id="analysisStatus" class="sr-only" aria-live="polite">Dashboard ready.</p>
+        </form>
+      </aside>
+
+      <section class="workspace" aria-label="Digital footprint dashboard">
+        <section id="loadingState" class="loading-panel" aria-label="Analysis progress" hidden>
+          <div class="skeleton skeleton-title"></div>
+          <div class="skeleton-grid">
+            <div class="skeleton"></div>
+            <div class="skeleton"></div>
+            <div class="skeleton"></div>
+          </div>
+          <ol id="analysisSteps" class="analysis-steps"></ol>
+        </section>
+
+        <section id="emptyState" class="empty-state" aria-labelledby="emptyTitle">
+          <div class="empty-icon" aria-hidden="true">◇</div>
+          <h2 id="emptyTitle">No analysis has been generated yet</h2>
+          <p>Run a local assessment to turn exposure signals into risk categories, trust metrics, and prioritized insights.</p>
+        </section>
+
+        <section id="dashboard" class="dashboard-view fade-in" hidden>
+          <section class="hero-panel" aria-labelledby="dashboardTitle">
+            <div>
+              <p class="eyebrow">Threat posture</p>
+              <h2 id="dashboardTitle">Digital footprint risk report</h2>
+              <p id="executiveSummary" class="summary-text"></p>
+            </div>
+            <div class="risk-gauge" role="img" aria-label="Total risk score">
+              <canvas id="riskGauge" width="240" height="160"></canvas>
+              <div class="gauge-copy">
+                <strong id="riskScore">0</strong>
+                <span id="riskLevel">Low</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="metric-grid" aria-label="Summary metrics">
+            <article class="metric-card">
+              <span class="metric-icon" aria-hidden="true">●</span>
+              <p>Total Risk Score</p>
+              <strong id="totalRiskScore">0/100</strong>
+              <span id="totalRiskTrend" class="metric-trend"></span>
+            </article>
+            <article class="metric-card">
+              <span class="metric-icon success" aria-hidden="true">●</span>
+              <p>Trust Score</p>
+              <strong id="trustScore">0%</strong>
+              <span class="metric-trend">Higher is better</span>
+            </article>
+            <article class="metric-card">
+              <span class="metric-icon warning" aria-hidden="true">●</span>
+              <p>Threat Level</p>
+              <strong id="threatLevel">Low</strong>
+              <span id="securityStatus" class="metric-trend"></span>
+            </article>
+            <article class="metric-card">
+              <span class="metric-icon danger" aria-hidden="true">●</span>
+              <p>Security Status</p>
+              <strong id="statusLabel">Protected</strong>
+              <span class="metric-trend">Local-only report</span>
+            </article>
+          </section>
+
+          <section class="dashboard-grid">
+            <article class="chart-panel" aria-labelledby="breakdownTitle">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Risk intelligence</p>
+                  <h3 id="breakdownTitle">Threat breakdown</h3>
+                </div>
+                <span class="status-pill">Animated canvas</span>
+              </div>
+              <canvas id="breakdownChart" width="760" height="360" aria-label="Threat breakdown bar chart"></canvas>
+            </article>
+
+            <article class="chart-panel" aria-labelledby="comparisonTitle">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Match confidence</p>
+                  <h3 id="comparisonTitle">Identity comparison</h3>
+                </div>
+              </div>
+              <canvas id="comparisonChart" width="420" height="320" aria-label="Identity, device, behavior, and network comparison chart"></canvas>
+            </article>
+          </section>
+
+          <section class="risk-category-grid" id="riskCategories" aria-label="Risk categories"></section>
+
+          <section class="insights-panel" aria-labelledby="insightsTitle">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">AI-style findings</p>
+                <h3 id="insightsTitle">Analyst insights</h3>
+              </div>
+              <button id="copyReport" class="secondary-button" type="button">Copy report</button>
+            </div>
+            <div id="insightList" class="insight-list"></div>
+            <p id="copyStatus" class="copy-status" aria-live="polite"></p>
+          </section>
+        </section>
+
+        <section id="errorState" class="empty-state error-state" aria-live="assertive" hidden>
+          <div class="empty-icon" aria-hidden="true">!</div>
+          <h2>Unable to process analysis</h2>
+          <p>Please review the inputs and try again. Raw system details are intentionally hidden.</p>
+        </section>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Privacy-first demo: all calculations run locally in the browser. No credentials, tokens, or personal data are transmitted.</p>
+    </footer>
+
+    <script src="src/constants/security-config.js"></script>
+    <script src="src/utils/validation.js"></script>
+    <script src="src/services/analysis-service.js"></script>
+    <script src="src/components/charts.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>

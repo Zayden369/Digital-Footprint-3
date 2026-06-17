@@ -1,0 +1,21 @@
+{
+  "name": "digital-footprint-command-center",
+  "version": "1.0.0",
+  "description": "A professional digital footprint and cyber exposure analysis dashboard.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "lint": "node scripts/validate-project.js",
+    "test": "node --test tests/*.test.js",
+    "build": "node scripts/validate-project.js",
+    "check": "node scripts/validate-project.js"
+  },
+  "keywords": [
+    "digital-footprint",
+    "cybersecurity",
+    "risk-analysis",
+    "javascript"
+  ],
+  "author": "",
+  "license": "MIT"
+}
